@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Educación para todos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --blue: #3B82F6;
+      --green: #2EC4B6;
+      --yellow: #FFD93A;
+      --gray: #F5F7FA;
+      --gray-card: #F1F5F9;
+      --gray-border: #E3E8EE;
+      --gray-text: #757575;
+      --primary: #2EC4B6;
+      --card-radius: 18px;
+      --shadow: 0 4px 24px 0 rgba(44, 62, 80, 0.10);
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--gray);
+      color: #181A1F;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 56px 0 110px 0;
+      position: relative;
+      text-align: left;
+      overflow: hidden;
+    }
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      margin: 0 0 36px 0;
+      line-height: 1.14;
+      max-width: 600px;
+    }
+    .hero-cta {
+      background: var(--yellow);
+      color: #181A1F;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 17px 36px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 12px #0002;
+    }
+    .hero-img {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      width: 430px;
+      height: 510px;
+      background: url('img/Diseño sin título-6.png') center/contain no-repeat;
+
+      z-index: 1;
+    }
+    /* Card de búsqueda */
+    .search-card {
+      max-width: 950px;
+      margin: -70px auto 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 6px 32px rgba(44,62,80,0.10);
+      padding: 40px 38px 32px 38px;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .search-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0;
+      color: #181A1F;
+    }
+    
+    .search-filters {
+      display: flex;
+      gap: 22px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 170px;
+    }
+    
+    .search-group label {
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: #222;
+      margin-bottom: 2px;
+    }
+    
+    .search-group select {
+      border: none;
+      background: #FAFBFC;
+      border-radius: 13px;
+      box-shadow: 0 1.5px 10px #e5e9f0;
+      padding: 13px 18px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #222;
+      width: 100%;
+      outline: none;
+      appearance: none;
+      transition: box-shadow .14s;
+    }
+    
+    .search-group select:focus {
+      box-shadow: 0 2px 14px #b7e0ff;
+    }
+    
+    .search-group input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      accent-color: #20C679;
+      border: 2px solid #e3e8ee;
+      background: #fff;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    
+    .search-group > div[style*="display:flex"] {
+      background: #FAFBFC;
+      border-radius: 13px;
+      box-shadow: 0 1.5px 10px #e5e9f0;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      min-width: 130px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #20C679;
+      gap: 6px;
+    }
+    
+    .search-group label[for="inclusion"] {
+      color: #20C679;
+      font-weight: 600;
+      margin: 0;
+      font-size: 1.08rem;
+      cursor: pointer;
+    }
+    
+    .search-btn {
+      background: #20C679;
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      font-size: 1.16rem;
+      font-weight: 600;
+      padding: 15px 46px;
+      margin-left: auto;
+      cursor: pointer;
+      box-shadow: 0 2px 12px #0001;
+      transition: background 0.15s;
+      outline: none;
+    }
+    
+    .search-btn:hover {
+      background: #189d5a;
+    }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      .search-card { padding: 24px 10px; }
+      .search-filters { flex-direction: column; gap: 18px; }
+      .search-btn { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO PRINCIPAL -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Educación para todos,<br>en cualquier lugar<br>y en cualquier momento</h1>
+      <button class="hero-cta">Comienza tu inscripción</button>
+    </div>
+    <div class="hero-img" aria-hidden="true"></div>
+  </section>
+  <!-- CARD DE BÚSQUEDA -->
+  <form class="search-card">
+    <div class="search-title">Buscar programas</div>
+    <div class="search-filters">
+      <div class="search-group">
+        <label for="nivel">Nivel educativo</label>
+        <select id="nivel" name="nivel">
+          <option>Primaria</option>
+          <option>Secundaria</option>
+          <option>Preparatoria</option>
+          
+        </select>
+      </div>
+      <div class="search-group">
+        <label for="modalidad">Modalidad</label>
+        <select id="modalidad" name="modalidad">
+          <option>Presencial</option>
+          <option>En línea</option>
+          <option>Mixto</option>
+        </select>
+      </div>
+      <div class="search-group">
+        <label for="inclusion">Inclusión</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="inclusion" checked>
+          <label for="inclusion" style="margin:0;color:#20C679;font-weight:600;cursor:pointer;">Accesibilidad</label>
+        </div>
+      </div>
+      <button class="search-btn" type="submit">Buscar programas</button>
+    </div>
+  </form>
+<!-- OFERTA EDUCATIVA -->
+<section class="oferta-educativa">
+  <div class="oferta-title">Oferta educativa</div>
+  <div class="oferta-cards">
+    <div class="oferta-card primaria">
+      <div class="oferta-icon">👤</div>
+      <div class="oferta-label">Primaria</div>
+      <button class="oferta-btn primaria-btn">Explorar más</button>
+    </div>
+    <div class="oferta-card secundaria">
+      <div class="oferta-icon">🧑‍🎓</div>
+      <div class="oferta-label">Secundaria</div>
+      <button class="oferta-btn secundaria-btn">Explorar más</button>
+    </div>
+    <div class="oferta-card preparatoria">
+      <div class="oferta-icon">💻</div>
+      <div class="oferta-label">Preparatoria</div>
+      <button class="oferta-btn preparatoria-btn">Explorar más</button>
+    </div>
+    <div class="oferta-card especiales">
+      <div class="oferta-icon">📄</div>
+      <div class="oferta-label">Cursos especiales</div>
+      <button class="oferta-btn especiales-btn">Explorar más <span title="Especial">🔔</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.oferta-educativa {
+  max-width: 960px;
+  margin: 56px auto 0 auto;
+  padding: 0 24px;
+}
+.oferta-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 26px;
+  color: #181A1F;
+}
+.oferta-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.oferta-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px 0 rgba(44, 62, 80, 0.10);
+  padding: 32px 18px 26px 18px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+.oferta-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 32px 0 rgba(44,62,80,0.16);
+}
+.oferta-icon {
+  font-size: 2.4em;
+  margin-bottom: 18px;
+}
+.oferta-label {
+  font-size: 1.19em;
+  font-weight: 600;
+  margin-bottom: 23px;
+  text-align: center;
+}
+.oferta-btn {
+  border: none;
+  border-radius: 11px;
+  font-size: 1em;
+  font-weight: 600;
+  padding: 12px 0;
+  min-width: 133px;
+  cursor: pointer;
+  margin-top: auto;
+  transition: background .15s;
+}
+.primaria { background: #4EB1FF; color: #fff; }
+.secundaria { background: #2EC4B6; color: #fff; }
+.preparatoria { background: #FFD93A; color: #333; }
+.especiales { background: #E6E9F2; color: #444; }
+.primaria-btn { background: #fff; color: #4EB1FF; }
+.secundaria-btn { background: #fff; color: #2EC4B6; }
+.preparatoria-btn { background: #fff; color: #FFD93A; }
+.especiales-btn { background: #fff; color: #444; }
+.oferta-btn:hover { opacity: .93; }
+@media (max-width: 900px) {
+  .oferta-cards { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+}
+@media (max-width: 600px) {
+  .oferta-cards { grid-template-columns: 1fr; gap: 14px; }
+}
+</style>
+<!-- EDUCACIÓN A DISTANCIA -->
+<section class="distancia-main">
+  <div class="distancia-left">
+    <div class="distancia-title">Educación a distancia</div>
+    <div class="distancia-desc">
+      <strong>Aprende desde cualquier lugar</strong><br>
+      con nuestras opciones en línea
+    </div>
+    <button class="distancia-btn">Ver programas en línea</button>
+  </div>
+  <div class="distancia-imgbox">
+    <!-- Usa tus propias imágenes aquí si las tienes -->
+    <div class="distancia-avatar" style="background-image:url('https://randomuser.me/api/portraits/women/65.jpg');"></div>
+    <div class="distancia-avatar" style="background-image:url('https://randomuser.me/api/portraits/men/44.jpg');"></div>
+  </div>
+</section>
+
+<!-- PATROCINADORES Y TESTIMONIOS -->
+<section class="patro-testi">
+  <div class="patro-col">
+    <div class="patro-title">Patrocinadores y aliados</div>
+    <div class="patro-desc">Construyendo educación accesible junto a nuestros aliados</div>
+    <div class="patro-logos">
+      <img class="patro-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTex5-ZkgUR6wUQbAhpfNz7t9pnPpK9ZUOr-w&s" alt="Logo 1" />
+      <img class="patro-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Logo 1" />
+      <img class="patro-logo" src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Logo 1" />
+    </div>
+    <button class="patro-btn">Sé un patrocinador</button>
+  </div>
+  <div class="testi-col">
+    <div class="testi-title">Testimonios y casos de éxito</div>
+    <div class="testi-list">
+      <div class="testi-row">
+        <div class="testi-avatar" style="background-image:url('https://randomuser.me/api/portraits/women/65.jpg');"></div>
+        <div class="testi-text">Una estudiante adorable, animada a trabajar y esforzarse.</div>
+      </div>
+      <div class="testi-row">
+        <div class="testi-avatar" style="background-image:url('https://randomuser.me/api/portraits/men/44.jpg');"></div>
+        <div class="testi-text">Respeto e inclusión les caracteriza. ¡Gracias!</div>
+      </div>
+      <div class="testi-row">
+        <div class="testi-avatar" style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+        <div class="testi-text">Lo mejor que me ha pasado en la vida, gracias a esta institución no soy invisible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Educación a distancia */
+.distancia-main {
+  max-width: 900px;
+  margin: 54px auto 0 auto;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  padding: 0 24px;
+}
+.distancia-left {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.distancia-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #181A1F;
+}
+.distancia-desc {
+  font-size: 1.13rem;
+  color: #222;
+  margin-bottom: 7px;
+}
+.distancia-btn {
+  background: #FFD93A;
+  color: #181A1F;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 13px 6px;
+  box-shadow: 0 2px 10px #f5c30024;
+  cursor: pointer;
+  margin-top: 7px;
+  transition: background .16s;
+  width: 200px;                /* Forzamos el ancho */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;     /* ... si el texto no cabe */
+  display: inline-block;
+}
+.distancia-imgbox {
+  background: rgb(216, 235, 244);
+  border-radius: 16px;
+  padding: 29px 30px 22px 30px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 350px;
+  min-height: 110px;
+  margin-bottom: 40px;
+}
+.distancia-avatar {
+  width: 106px;
+  height: 106px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  background-color: #fff;
+  border: 10px solid #B8D6FB;
+}
+
+/* Patrocinadores y Testimonios */
+.patro-testi {
+  max-width: 900px;
+  margin: 56px auto 0 auto;
+  display: flex;
+  gap: 38px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 24px;
+}
+.patro-col, .testi-col {
+  flex: 1 1 330px;
+}
+.patro-title, .testi-title {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #181A1F;
+  margin-bottom: 10px;
+}
+.patro-desc {
+  color: #222;
+  font-size: 1.01rem;
+  margin-bottom: 16px;
+}
+.patro-logos {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.patro-logo {
+  width: 90px;
+  height: 48px;
+  background: #fff;
+  border-radius: 11px;
+  border: 1.5px solid #E3E8EE;
+  object-fit: contain;
+  display: flex; align-items: center; justify-content: center;
+}
+.patro-logo.empty { background: #F7F8FA; border-style: dashed;}
+.patro-btn {
+  background: #20C679;
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-size: 1em;
+  font-weight: 600;
+  padding: 12px 26px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background .18s;
+}
+.testi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.testi-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 12px 15px;
+  gap: 15px;
+}
+.testi-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 2.5px solid #E6E9F2;
+  flex-shrink: 0;
+}
+.testi-text {
+  color: #222;
+  font-size: 1.04em;
+  line-height: 1.27;
+}
+@media (max-width: 900px) {
+  .distancia-main, .patro-testi { flex-direction: column; gap: 20px; }
+  .distancia-imgbox { margin-top: 18px; }
+}
+</style>
+</body>
+</html>
